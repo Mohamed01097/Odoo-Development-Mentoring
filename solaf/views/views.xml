@@ -1,0 +1,98 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="solaf.list">
+      <field name="name">solaf list</field>
+      <field name="model">solaf.solaf</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="amount"/>
+          <field name="employee_id"/>
+          <field name="manager_id"/>
+          <field name="reason"/>
+        </list>
+
+      </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="solaf.form">
+      <field name="name">solaf form</field>
+      <field name="model">solaf.solaf</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+          <button name="action_submit" string="submit" class="btn-primary" type="object"
+          groups="solaf.group_advance_user"/>
+          <button name="action_approved" string="approved" class="btn-primary" type="object"
+          groups="solaf.group_advance_manager"/>
+            <button name="action_rejected" string="rejected" class="btn-primary" type="object"
+          groups="solaf.group_advance_manager"/>
+               <field name="state"  widget="statusbar"/>
+          </header>
+          <sheet>
+          <group>
+
+          <field name="name" string="Name"/>
+          <field name="amount" string="Amount"/>
+          <field name="employee_id" string="Employee_name"/>
+          <field name="manager_id" string="Manager_name"/>
+          <field name="reason" string="reason"/>
+           <field name="rejection_reason" invisible="state != 'rejected'"/>
+          <field name="done_datetime"/>
+          </group>
+          </sheet>
+          <chatter/>
+<!--          <div class="oe_chatter">-->
+<!--          <field name="message_follower_ids"/>-->
+<!--          <field name="activity_ids"/>-->
+<!--          <field name="message_ids"/>-->
+<!--          </div>-->
+        </form>
+
+      </field>
+    </record>
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="solaf.action_window">
+      <field name="name">solaf window</field>
+      <field name="res_model">solaf.solaf</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="solaf.action_server">
+      <field name="name">solaf server</field>
+      <field name="model_id" ref="model_solaf_solaf"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+
+    <menuitem name="solaf" id="solaf.menu_root"/>
+
+    <!-- menu categories -->
+
+
+
+    <!-- actions -->
+
+    <menuitem name="List" id="solaf.menu_1_list" parent="solaf.menu_root"
+              action="solaf.action_window"/>
+
+
+  </data>
+</odoo>

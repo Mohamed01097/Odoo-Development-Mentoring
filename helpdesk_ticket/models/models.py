@@ -65,16 +65,16 @@ class HelpdeskTicket(models.Model):
 
 
 
-class MailActivity(models.Model):
-    _inherit = 'mail.activity'
-
-    def unlink(self):
-        if not self.env.user.has_group(
-                'helpdesk_ticket.mail_activity_can_del'
-        ):
-            raise AccessError(
-                _("You are not allowed to delete activities.")
-            )
+# class MailActivity(models.Model):
+#     _inherit = 'mail.activity'
+#
+#     def unlink(self):
+#         if not self.env.user.has_group(
+#                 'helpdesk_ticket.mail_activity_can_del'
+#         ):
+#             raise AccessError(
+#                 _("You are not allowed to delete activities.")
+#             )
 
         return super().unlink()
 

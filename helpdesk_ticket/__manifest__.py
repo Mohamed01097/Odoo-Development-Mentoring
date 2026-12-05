@@ -27,6 +27,7 @@ Long description of module's purpose
         'wizard/expense_advance_reject_views.xml',
         'views/views.xml',
         'views/templates.xml',
+        'report/report.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

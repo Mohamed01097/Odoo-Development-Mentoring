@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_solaf_solaf,solaf.solaf,model_solaf_solaf,base.group_user,1,1,1,1
+access_wizard,wizard,model_solaf_wizard_wizard,solaf.group_advance_manager,1,1,1,1

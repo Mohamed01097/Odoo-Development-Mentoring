@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+       <template id="reports_irmodulereference">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.external_layout">
+                <div class="page">
+
+                    <!-- Report Title -->
+                    <div class="text-center mb-4">
+                        <h2>EMPLOYEE ADVANCE REQUEST</h2>
+                        <p class="text-muted">
+                            Official HR Document
+                        </p>
+                    </div>
+
+                    <!-- Request Reference and Status -->
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <strong>Request Reference:</strong>
+                            <span t-field="o.name"/>
+                        </div>
+
+                        <div class="col-6 text-end">
+                            <strong>Status:</strong>
+                            <span t-field="o.state"/>
+                        </div>
+                    </div>
+
+                    <hr/>
+
+                    <!-- Employee Information -->
+                    <h4>Employee Information</h4>
+
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Employee</th>
+                                <td>
+                                    <span t-field="o.employee_id"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Department</th>
+                                <td>
+                                    <span t-if="o.employee_id.department_id"
+                                          t-field="o.employee_id.department_id"/>
+                                    <span t-else="">Not Specified</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Responsible Manager</th>
+                                <td>
+                                    <span t-if="o.manager_id"
+                                          t-field="o.manager_id"/>
+                                    <span t-else="">Not Assigned</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Advance Details -->
+                    <h4 class="mt-4">Advance Details</h4>
+
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Requested Amount</th>
+                                <td>
+                                    <span t-field="o.amount"
+                                          t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Request Reason</th>
+                                <td style="white-space: pre-wrap; overflow-wrap: anywhere;">
+                                    <span t-field="o.reason"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Rejection Details -->
+                    <div t-if="o.state == 'rejected'" class="mt-4">
+                        <h4>Rejection Details</h4>
+                        <div class="alert alert-danger">
+                            <strong>Rejection Reason:</strong>
+                            <p style="white-space: pre-wrap; overflow-wrap: anywhere;"
+                               t-field="o.rejection_reason"/>
+                        </div>
+                    </div>
+
+                    <!-- Footer Information -->
+                    <div class="mt-5">
+                        <hr/>
+                        <div class="row">
+                            <div class="col-6">
+                                <strong>Company:</strong>
+                                <span t-field="o.company_id.name"/>
+                            </div>
+
+                            <div class="col-6 text-end">
+                                <strong>Print Date:</strong>
+                                <span t-out="time.strftime('%Y-%m-%d %H:%M')"/>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </t>
+</template>
+
+
+        <record id="ir_solaf_report_print" model="ir.actions.report">
+            <field name="name">print it</field>
+            <field name="model">helpdesk.ticket</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">helpdesk_ticket.reports_irmodulereference</field>
+            <field name="report_file">helpdesk_ticket.reports_irmodulereference</field>
+            <field name="binding_type">report</field>
+            <field name="binding_view_types">list,form</field>
+            <field name="binding_model_id" ref="model_helpdesk_ticket"/>
+        </record>
+
+    </data>
+</odoo>
