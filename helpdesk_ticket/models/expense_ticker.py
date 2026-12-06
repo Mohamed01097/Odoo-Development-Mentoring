@@ -20,6 +20,13 @@ class HelpdeskTicket(models.Model):
     reason = fields.Text(required=True)
     rejection_reason = fields.Text(readonly=True, copy=False)
 
+    submission_date = fields.Datetime(
+        string='Submission Date',
+        readonly=True,
+        copy=False,
+        tracking=True,
+    )
+
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Submitted'),
         ('approved', 'Approved'), ('rejected', 'Rejected'), ('paid', 'Paid'),
@@ -32,15 +39,30 @@ class HelpdeskTicket(models.Model):
                 rec.manager_id = rec.employee_id.parent_id.user_id.id if rec.employee_id.parent_id.user_id else False
 
     def action_submit(self):
-        # Check if manager has manager group
+
         for rec in self:
+
+            if rec.state != 'draft':
+                raise ValidationError(
+                    _('Only draft requests can be submitted.')
+                )
+
+            if not rec.manager_id:
+                raise ValidationError(
+                    _('Please assign a responsible manager.')
+                )
+
+            rec.write({
+                'state': 'submitted',
+                'submission_date': fields.Datetime.now(),
+            })
+
             rec.activity_schedule(
                 'mail.mail_activity_data_todo',
                 user_id=rec.manager_id.id,
-                summary=f'Employee {rec.employee_id.name} has new request of {rec.reason}',
-                note='New Request',
+                summary=_('Review Employee Advance Request'),
+                note=_('Please review the employee advance request.'),
             )
-            rec.state = "submitted"
 
     def action_approve(self):
         finance_group =  self.env.ref('helpdesk_ticket.group_advance_finance')

@@ -24,6 +24,8 @@
 
         # 'wizard/expense_advance_reject_views.xml',
 
+        'reports/advance_request_report.xml'
+
     ],
 
 

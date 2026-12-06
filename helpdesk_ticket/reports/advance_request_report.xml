@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <record id="action_report_advance_request" model="ir.actions.report">
+        <field name="name">Employee Advance Request</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">helpdesk_ticket.report_advance_request_document</field>
+        <field name="report_file">helpdesk_ticket.report_advance_request_document</field>
+        <field name="binding_model_id" ref="model_helpdesk_ticket"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Advance Request - %s' % (object.name or 'New')</field>
+    </record>
+
+
+    <template id="report_advance_request_document">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="o">
+
+                <style>
+                    /* ============================= */
+                    /* GENERAL REPORT STYLING */
+                    /* ============================= */
+
+                    .page {
+                    font-family: "Arial", sans-serif;
+                    font-size: 13px;
+                    color: #333333;
+                    line-height: 1.5;
+                    }
+
+                    h2 {
+                    color: #1f3a5f;
+                    font-size: 25px;
+                    font-weight: bold;
+                    margin-bottom: 5px;
+                    }
+
+                    h4 {
+                    color: #1f3a5f;
+                    font-size: 16px;
+                    font-weight: bold;
+                    margin-top: 25px;
+                    margin-bottom: 12px;
+                    padding-bottom: 6px;
+                    border-bottom: 2px solid #1f3a5f;
+                    }
+
+                    .text-muted {
+                    color: #777777 !important;
+                    font-size: 12px;
+                    }
+
+
+                    /* ============================= */
+                    /* TABLE STYLING */
+                    /* ============================= */
+
+                    table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-bottom: 15px;
+                    }
+
+                    .table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    }
+
+                    .table th,
+                    .table td {
+                    border: 1px solid #d9dfe7;
+                    padding: 9px 10px;
+                    vertical-align: middle;
+                    }
+
+                    .table th {
+                    background-color: #edf2f7;
+                    color: #1f3a5f;
+                    font-weight: bold;
+                    text-align: left;
+                    width: 20%;
+                    }
+
+                    .table td {
+                    background-color: #ffffff;
+                    color: #333333;
+                    }
+
+
+                    /* ============================= */
+                    /* REPORT SECTIONS */
+                    /* ============================= */
+
+                    .border {
+                    border: 1px solid #d9dfe7 !important;
+                    border-radius: 4px;
+                    }
+
+                    .p-3 {
+                    padding: 15px;
+                    }
+
+                    .mb-4 {
+                    margin-bottom: 25px;
+                    }
+
+                    .mt-4 {
+                    margin-top: 25px;
+                    }
+
+                    .mt-5 {
+                    margin-top: 35px;
+                    }
+
+
+                    /* ============================= */
+                    /* REQUEST REASON */
+                    /* ============================= */
+
+                    .request-reason {
+                    min-height: 80px;
+                    padding: 15px;
+                    background-color: #f8fafc;
+                    border: 1px solid #d9dfe7;
+                    white-space: pre-wrap;
+                    overflow-wrap: break-word;
+                    }
+
+
+                    /* ============================= */
+                    /* REJECTION INFORMATION */
+                    /* ============================= */
+
+                    .rejection-section {
+                    margin-top: 25px;
+                    padding: 15px;
+                    background-color: #fff5f5;
+                    border: 1px solid #e5a3a3;
+                    border-left: 4px solid #c0392b;
+                    }
+
+                    .rejection-section h4 {
+                    color: #c0392b;
+                    border-bottom-color: #c0392b;
+                    margin-top: 0;
+                    }
+
+                    .rejection-reason {
+                    white-space: pre-wrap;
+                    overflow-wrap: break-word;
+                    color: #7f1d1d;
+                    }
+
+
+                    /* ============================= */
+                    /* FINANCIAL INFORMATION */
+                    /* ============================= */
+
+                    .amount-value {
+                    color: #1f3a5f;
+                    font-size: 17px;
+                    font-weight: bold;
+                    }
+
+
+                    /* ============================= */
+                    /* FOOTER */
+                    /* ============================= */
+
+                    .report-footer {
+                    margin-top: 40px;
+                    padding-top: 10px;
+                    border-top: 1px solid #d9dfe7;
+                    color: #777777;
+                    font-size: 11px;
+                    }
+
+
+                    /* ============================= */
+                    /* PDF PRINT SETTINGS */
+                    /* ============================= */
+
+                    @media print {
+                    .page {
+                    page-break-after: always;
+                    }
+
+                    h4 {
+                    page-break-after: avoid;
+                    }
+
+                    table {
+                    page-break-inside: avoid;
+                    }
+
+                    .rejection-section {
+                    page-break-inside: avoid;
+                    }
+                    }
+
+                </style>
+
+                <!-- Select the correct company -->
+                <t t-set="company" t-value="o.company_id"/>
+
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <div class="text-center mb-4">
+
+                            <h2>
+                                Employee Advance Request
+                            </h2>
+
+                            <p class="text-muted">
+                                Official HR Document
+                            </p>
+
+                        </div>
+
+
+                        <h4>Request Information</h4>
+
+                        <table class="table table-bordered">
+
+                            <tbody>
+
+                                <tr>
+                                    <th>Reference</th>
+
+                                    <td>
+                                        <span t-field="o.name"/>
+                                    </td>
+
+                                    <th>Status</th>
+
+                                    <td>
+                                        <span t-field="o.state"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Submission Date</th>
+
+                                    <td>
+
+                                        <span t-if="o.submission_date"
+                                              t-field="o.submission_date"/>
+
+                                        <span t-else="">
+                                            Not Submitted
+                                        </span>
+
+                                    </td>
+
+                                    <th>Company</th>
+                                    <td>
+                                        <span t-field="o.company_id"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                        <h4 class="mt-4">
+                            Employee Information
+                        </h4>
+                        <table class="table table-bordered">
+
+                            <tbody>
+                                <tr>
+                                    <th>Employee</th>
+                                    <td>
+                                        <span t-field="o.employee_id"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Department</th>
+                                    <td>
+                                        <span t-if="o.employee_id.department_id"
+                                              t-field="o.employee_id.department_id"/>
+                                        <span t-else="">
+                                            Not Assigned
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Responsible Manager</th>
+                                    <td>
+                                        <span t-if="o.manager_id"
+                                              t-field="o.manager_id"/>
+                                        <span t-else="">
+                                            Not Assigned
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                        <h4 class="mt-4">
+                            Financial Information
+                        </h4>
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <th>Requested Amount</th>
+                                    <td>
+                                        <span t-field="o.amount"
+                                              t-options="{
+                                                  'widget': 'monetary',
+                                                  'display_currency': o.currency_id
+                                              }"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mt-4">Request Reason</h4>
+                        <div class="border p-3" style="min-height: 80px;">
+                            <span t-field="o.reason" style="white-space: pre-wrap;"/>
+                        </div>
+
+                        <div t-if="o.state == 'rejected'">
+                            <h4 class="mt-4">Rejection Information
+                            </h4>
+                            <div class="border p-3">
+                                <strong>Rejection Reason:</strong>
+                                <p t-if="o.rejection_reason" style="white-space: pre-wrap;">
+                                    <span t-field="o.rejection_reason"/>
+                                </p>
+                                <p t-else="">
+                                    No rejection reason recorded.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <p>
+                                <strong>Printed On:</strong>
+                                <span t-out="context_timestamp(
+                                    datetime.datetime.now()
+                                ).strftime('%Y-%m-%d %H:%M:%S')"/>
+                            </p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
