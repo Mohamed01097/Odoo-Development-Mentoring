@@ -120,13 +120,21 @@
 
 
         <record id="ir_solaf_report_print" model="ir.actions.report">
+
             <field name="name">print it</field>
+
             <field name="model">helpdesk.ticket</field>
+
             <field name="report_type">qweb-pdf</field>
+
             <field name="report_name">helpdesk_ticket.reports_irmodulereference</field>
+
             <field name="report_file">helpdesk_ticket.reports_irmodulereference</field>
+
             <field name="binding_type">report</field>
+
             <field name="binding_view_types">list,form</field>
+
             <field name="binding_model_id" ref="model_helpdesk_ticket"/>
         </record>
 
